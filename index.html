@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Cybernetic Binary Options Terminal & Trading Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="terminal-top-strip">
+        <div class="system-status-cluster">
+            <span class="status-indicator online"></span>
+            <span class="matrix-text">CORE NODE NETWORK: ACTIVE // SECURE_HANDSHAKE_ESTABLISHED</span>
+        </div>
+        <div class="server-time-clock">
+            <span id="live-timestamp-clock">SYSTEM TIME: LOADING EAT...</span>
+        </div>
+    </header>
+
+    <main class="terminal-container">
+        
+        <div class="left-column">
+            
+            <section class="panel-node user-node">
+                <div class="panel-node-header">
+                    <h3>[01] OPERATOR PROFILE MANAGEMENT</h3>
+                    <span class="node-id-tag">SYS-ID: 40492</span>
+                </div>
+                <div class="profile-details-grid">
+                    <div class="profile-meta-field">
+                        <span class="meta-label">SYSTEM ID:</span>
+                        <span id="username-display" class="highlight-text">AlphaOperator</span>
+                    </div>
+                    <div class="profile-meta-field">
+                        <span class="meta-label">TIER STATUS:</span>
+                        <span id="tier-display" class="tier-badge">Bronze Trader</span>
+                    </div>
+                </div>
+                <div class="balance-card">
+                    <span class="label">LIVE WALLET CAPITAL BALANCES</span>
+                    <h2 id="balance-display">$1,000.00</h2>
+                    <div class="balance-sub-metrics">
+                        <span class="sub-metric">Margin Ratio: 100%</span>
+                        <span class="sub-metric">Free Liquidity: Available</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-node ticker-node">
+                <h3>[02] LIVE SYNDICATED MARKET QUOTES FEED</h3>
+                <p class="node-sub-instruction">Aggregated websocket matrix feed from global decentralised asset registries.</p>
+                <div class="ticker-feed-flex">
+                    <div class="ticker-card" id="ticker-btc">
+                        <div class="ticker-header-row">
+                            <span class="ticker-symbol">BTC/USD</span>
+                            <span class="network-badge">MAINNET</span>
+                        </div>
+                        <h4 id="btc-price-node">$64,250.00</h4>
+                        <span class="ticker-change up" id="btc-change-node">+0.42%</span>
+                    </div>
+                    <div class="ticker-card" id="ticker-eth">
+                        <div class="ticker-header-row">
+                            <span class="ticker-symbol">ETH/USD</span>
+                            <span class="network-badge">MAINNET</span>
+                        </div>
+                        <h4 id="eth-price-node">$3,480.25</h4>
+                        <span class="ticker-change down" id="eth-change-node">-0.18%</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-node manual-execution-node">
+                <h3>[03] MODULE: MANUAL BINARY EXECUTION ENGINE</h3>
+                
+                <div class="input-group">
+                    <label>Select Underlier Asset Track</label>
+                    <select id="manual-asset-select" onchange="handleAssetSelectChange()">
+                        <option value="BTC">Bitcoin Core Token (BTC)</option>
+                        <option value="ETH">Ethereum Ether Network (ETH)</option>
+                    </select>
+                </div>
+
+                <div class="flex-input-row">
+                    <div class="input-group half-width">
+                        <label>Contract Expiry (Seconds)</label>
+                        <input type="number" id="manual-expiry-input" value="30" min="5" max="300">
+                    </div>
+                    <div class="input-group half-width">
+                        <label>Execution Stake Allocation ($)</label>
+                        <input type="number" id="manual-stake-input" value="100" min="1">
+                    </div>
+                </div>
+
+                <div class="direction-trigger-matrix-btn-row">
+                    <button class="dir-btn call-btn" onclick="executeManualBinaryContract('CALL')">
+                        <span class="btn-main-txt">BUY CALL / HIGHER ▲</span>
+                    </button>
+                    <button class="dir-btn put-btn" onclick="executeManualBinaryContract('PUT')">
+                        <span class="btn-main-txt">BUY PUT / LOWER ▼</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel-node bot-node">
+                <div class="panel-header">
+                    <h3>[04] MODULE: CYBERNETIC AUTONOMOUS TRADING ENGINE</h3>
+                    <div id="bot-pulse-node-light" class="pulse-node"></div>
+                </div>
+                <p class="description">Evaluates active global chart vectors against baseline trigger parameters on a continuous calculation loop background thread.</p>
+                
+                <div class="input-group">
+                    <label>Target Automation Asset Matrix</label>
+                    <select id="bot-asset-select">
+                        <option value="BTC">Bitcoin (BTC Cluster)</option>
+                        <option value="ETH">Ethereum (ETH Cluster)</option>
+                    </select>
+                </div>
+                
+                <div class="flex-input-row">
+                    <div class="input-group half-width">
+                        <label>Automated Contract Stake Size ($)</label>
+                        <input type="number" id="bot-stake-input" value="50">
+                    </div>
+                    <div class="input-group half-width">
+                        <label>Target Execution Trigger Floor Price ($)</label>
+                        <input type="number" id="bot-target-input" value="64000">
+                    </div>
+                </div>
+
+                <button id="bot-activation-master-trigger-btn" onclick="toggleAutonomousTradingBotState()">
+                    INITIALIZE AUTONOMOUS TRADING LOOP
+                </button>
+            </section>
+        </div>
+
+        <div class="right-column">
+            
+            <section class="panel-node visualization-node">
+                <div class="panel-node-header">
+                    <h3>[05] REALTIME VECTOR EXECUTION CHART DIRECTION</h3>
+                    <span class="chart-resolution-tag">Interval: 2000ms Ticks</span>
+                </div>
+                <div class="chart-canvas-mock-frame">
+                    <div class="grid-line horizontal-grid-1"></div>
+                    <div class="grid-line horizontal-grid-2"></div>
+                    <div class="sparkline-trend-bar-wrapper" id="sparkline-wrapper">
+                        </div>
+                </div>
+                <div class="chart-legend-row">
+                    <span class="legend-item"><span class="color-dot green"></span> Bullish Trend Vector</span>
+                    <span class="legend-item"><span class="color-dot red"></span> Bearish Trend Vector</span>
+                </div>
+            </section>
+
+            <section class="panel-node modules-node">
+                <h3>[06] REALTIME STRUCTURAL TRANSACTION LEDGER</h3>
+                <p class="node-sub-instruction">Live memory database cache log tracking unpushed execution contract blocks.</p>
+                
+                <div class="persistent-ledger-footer-container">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Asset Block</th>
+                                <th>Direction Mapping</th>
+                                <th>Volume Size</th>
+                                <th>Status Matrix Settlement</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledger-body">
+                            <tr>
+                                <td colspan="5" style="text-align:center; color:#475569; font-size:11px; padding:30px; font-style:italic;">
+                                    No executions loaded inside current application session workspace.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="diagnostic-telemetry-subpanel">
+                    <div class="telemetry-item"><span class="t-label">ENGINE LATENCY:</span><span class="t-value value-good">0.04ms</span></div>
+                    <div class="telemetry-item"><span class="t-label">SANDBOX COMPILER:</span><span class="t-value">JS/V8 Engine</span></div>
+                    <div class="telemetry-item"><span class="t-label">DATA STREAM:</span><span class="t-value value-good">CONNECTED</span></div>
+                </div>
+
+                <div class="monetization-banner">
+                    <div class="banner-badge">PARTNER LINK</div>
+                    <h4>Lengthy Practice Session Handshake Done? 📈</h4>
+                    <p>Transition your localized simulation profiles over to live financial pipelines. Sign up on Binance using our verified tracking node link to claim an instant 10% discount rebate allocation across all real execution trading asset fees!</p>
+                    <a href="https://www.binance.com" target="_blank" class="monetization-btn">Deploy Live Production Account</a>
+                </div>
+
+                <div class="ad-container">
+                    <span class="ad-label">Programmatic Network Display Framework Ad Allocation Space</span>
+                    <div class="ad-slot">
+                        <div class="mock-ad-banner-box">
+                            <span class="mock-ad-title">Google AdSense / Coinzilla Banner Slot Node</span>
+                            <span class="mock-ad-subtext">Active monetization script container pipeline will load external graphic items directly inside this block canvas upon production domain deployment clearance verification.</span>
+                        </div>
+                    </div>
+                </div>
+            </section> 
+        </div>
+    </main>
+
+    <footer class="terminal-bottom-footer">
+        <p>© 2026 Cybernetic Trading Simulator Engine Framework Inc. Software distribution clearance compiled for production evaluation loops.</p>
+    </footer>
+
+    <div id="premiumModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-gold-crown">👑</div>
+            <h3>Unlock Apex Automation Tier</h3>
+            <p class="modal-subtext">The Autonomous Cybernetic Background Trading Engine loop structure is exclusively accessible by authenticated Premium Operator profiles.</p>
+            <div class="modal-feature-list-box">
+                <div class="f-list-item">✓ Continuous multi-thread evaluation background loops</div>
+                <div class="f-list-item">✓ Zero-latency background tracking vector matching triggers</div>
+                <div class="f-list-item">✓ Unlock advanced asset profiles array mapping indicators</div>
+            </div>
+            
+            <div class="payment-form-container" style="margin: 15px 0; text-align: left;">
+                <label style="font-size: 11px; color: #94a3b8; display: block; margin-bottom: 5px;">Enter M-Pesa Phone Number:</label>
+                <input type="text" id="payer-phone-number" placeholder="e.g. 07XXXXXXXX or 01XXXXXXXX" style="width: 100%; padding: 10px; background: #020617; border: 1px solid var(--border-color); color: #fff; border-radius: 4px; font-family: sans-serif; box-sizing: border-box;">
+            </div>
+
+            <p class="modal-detail">Secure transaction processing gateways will authenticate your tier license upgrade activation instantly.</p>
+            <button onclick="requestSecureGatewayCheckout()" class="payment-btn">Upgrade Profile via M-Pesa / Card (KSh 650)</button>
+            <button onclick="closePremiumModal()" class="cancel-btn">Abort Handshake & Return to Terminal</button>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-fixed-stack-nexus"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
